@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Cloud Briefing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background: #232f3e;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background: #37475a;
+            padding: 10px;
+        }
+        nav a {
+            color: #fff;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+        section {
+            padding: 20px;
+            background: #fff;
+            margin: 20px;
+            border-radius: 8px;
+        }
+        h1, h2, h3 {
+            color: #232f3e;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+        footer {
+            background: #232f3e;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        code {
+            background: #eee;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>AWS Cloud Briefing</h1>
+    <p>Comprehensive overview of Amazon Web Services</p>
+</header>
+
+<nav>
+    <a href="#intro">Introduction</a>
+    <a href="#compute">Compute</a>
+    <a href="#storage">Storage</a>
+    <a href="#networking">Networking</a>
+    <a href="#security">Security</a>
+    <a href="#databases">Databases</a>
+    <a href="#devops">DevOps</a>
+    <a href="#ai">AI & ML</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#conclusion">Conclusion</a>
+</nav>
+
+<!-- ========================= INTRODUCTION ========================= -->
+<section id="intro">
+    <h2>Introduction to AWS</h2>
+    <p>
+        Amazon Web Services (AWS) is the world’s most comprehensive and widely adopted cloud platform,
+        offering over 200 fully featured services from data centers globally. Millions of customers—
+        including startups, enterprises, and government agencies—use AWS to lower costs, become more agile,
+        and innovate faster.
+    </p>
+    <ul>
+        <li>Founded in 2006</li>
+        <li>Global infrastructure with multiple regions and availability zones</li>
+        <li>Supports compute, storage, networking, databases, analytics, AI/ML, IoT, and more</li>
+    </ul>
+</section>
+
+<!-- ========================= COMPUTE ========================= -->
+<section id="compute">
+    <h2>Compute Services</h2>
+    <p>AWS provides scalable compute capacity in the cloud. Key services include:</p>
+    <h3>Amazon EC2</h3>
+    <p>Elastic Compute Cloud (EC2) provides resizable compute capacity. You can launch virtual servers in minutes.</p>
+    <ul>
+        <li>Instance types: General Purpose, Compute Optimized, Memory Optimized, GPU</li>
+        <li>Features: Auto Scaling, Elastic Load Balancing</li>
+    </ul>
+
+    <h3>AWS Lambda</h3>
+    <p>Serverless compute service that lets you run code without provisioning servers.</p>
+    <pre><code>
+// Example Lambda function in Node.js
+exports.handler = async (event) => {
+    return {
+        statusCode: 200,
+        body: "Hello from AWS Lambda!"
+    };
+};
+    </code></pre>
+
+    <h3>Amazon ECS & EKS</h3>
+    <p>Container orchestration services for running Docker and Kubernetes workloads.</p>
+</section>
+
+<!-- ========================= STORAGE ========================= -->
+<section id="storage">
+    <h2>Storage Services</h2>
+    <p>AWS offers a variety of storage solutions:</p>
+    <table>
+        <tr><th>Service</th><th>Description</th></tr>
+        <tr><td>Amazon S3</td><td>Object storage with scalability, data availability, security, and performance.</td></tr>
+        <tr><td>Amazon EBS</td><td>Block storage for use with EC2 instances.</td></tr>
+        <tr><td>Amazon EFS</td><td>Fully managed file storage that can be mounted to EC2.</td></tr>
+        <tr><td>Amazon Glacier</td><td>Low-cost archival storage.</td></tr>
+    </table>
+</section>
+
+<!-- ========================= NETWORKING ========================= -->
+<section id="networking">
+    <h2>Networking</h2>
+    <p>Networking services connect resources securely and efficiently.</p>
+    <ul>
+        <li>Amazon VPC: Virtual Private Cloud for isolated networks</li>
+        <li>Elastic Load Balancing: Distributes traffic across multiple targets</li>
+        <li>Amazon Route 53: Scalable DNS and domain registration</li>
+        <li>AWS Direct Connect: Dedicated network connection to AWS</li>
+    </ul>
+</section>
+
+<!-- ========================= SECURITY ========================= -->
+<section id="security">
+    <h2>Security & Identity</h2>
+    <p>AWS provides strong security features:</p>
+    <ul>
+        <li>AWS IAM: Identity and Access Management</li>
+        <li>AWS KMS: Key Management Service</li>
+        <li>AWS Shield: DDoS protection</li>
+        <li>AWS WAF: Web Application Firewall</li>
+    </ul>
+</section>
+
+<!-- ========================= DATABASES ========================= -->
+<section id="databases">
+    <h2>Databases</h2>
+    <p>AWS offers managed database services:</p>
+    <ul>
+        <li>Amazon RDS: Relational Database Service</li>
+        <li>Amazon DynamoDB: NoSQL database</li>
+        <li>Amazon Aurora: High-performance relational database</li>
+        <li>Amazon Redshift: Data warehouse</li>
+    </ul>
+</section>
+
+<!-- ========================= DEVOPS ========================= -->
+<section id="devops">
+    <h2>DevOps & Developer Tools</h2>
+    <p>Services to support CI/CD and infrastructure automation:</p>
+    <ul>
+        <li>AWS CodeCommit: Git-based source control</li>
+        <li>AWS CodeBuild: Build and test code</li>
+        <li>AWS CodeDeploy: Automated deployments</li>
+        <li>AWS CodePipeline: CI/CD orchestration</li>
+        <li>AWS CloudFormation: Infrastructure as Code</li>
+    </ul>
+</section>
+
+<!-- ========================= AI & ML ========================= -->
+<section id="ai">
+    <h2>Artificial Intelligence & Machine Learning</h2>
+    <p>AWS provides powerful AI/ML services:</p>
+    <ul>
+        <li>Amazon SageMaker: Build, train, and deploy ML models</li>
+        <li>Amazon Rekognition: Image and video analysis</li>
+        <li>Amazon Polly: Text-to-speech</li>
+        <li>Amazon Lex: Conversational interfaces</li>
+        <li>Amazon Comprehend: Natural language processing</li>
+    </ul>
+</section>
+
+<!-- ========================= PRICING ========================= -->
+<section id="pricing">
+    <h2>Pricing & Cost Management</h2>
+    <p>AWS offers flexible pricing models:</p>
+    <ul>
+        <li>Pay-as-you-go</li>
+        <li>Reserved Instances</li>
+        <li>Spot Instances</li>
+        <li>AWS Free Tier</li>
+    </ul>
+    <p>Tools for cost management:</p>
+    <ul>
+        <li>AWS Cost Explorer</li>
+        <li>AWS Budgets</li>
+        <li>AWS Trusted Advisor</li>
+    </ul>
+</section>
+
+<!-- ========================= CONCLUSION ========================= -->
+<section id="conclusion">
+    <h2>Conclusion</h2>
+    <p>
+        AWS provides a vast array of services that enable organizations to innovate faster,
+        reduce costs, and scale globally. Whether you are a startup experimenting with new ideas,
+        or a large enterprise running mission-critical workloads, AWS offers the tools and infrastructure
+        to succeed in the cloud era.
+    </p>
+</section>
+
+<footer>
+    <p>&
