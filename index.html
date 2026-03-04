@@ -250,6 +250,60 @@
         <li>Free Tier</li>
     </ul>
 </section>
+<!-- ========================= EXCEL UPLOAD SECTION ========================= -->
+<section id="excel">
+    <h2>Excel Upload & Preview</h2>
+    <p>
+        Upload an Excel file (.xlsx) to preview its contents directly in this page.
+    </p>
+
+    <!-- File input -->
+    <input type="file" id="excelFile" accept=".xlsx,.xls" />
+    <button onclick="handleFile()">Upload & Display</button>
+
+    <!-- Table to display Excel contents -->
+    <div id="output"></div>
+</section>
+
+<!-- ========================= JAVASCRIPT FOR EXCEL UPLOAD ========================= -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+function handleFile() {
+    const fileInput = document.getElementById('excelFile');
+    const file = fileInput.files[0];
+    if (!file) {
+        alert("Please select an Excel file first.");
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, {type: 'array'});
+
+        // Get first sheet
+        const firstSheet = workbook.SheetNames[0];
+        const worksheet = workbook.Sheets[firstSheet];
+
+        // Convert to JSON
+        const jsonData = XLSX.utils.sheet_to_json(worksheet, {header:1});
+
+        // Display in table
+        let html = "<table border='1'>";
+        jsonData.forEach(row => {
+            html += "<tr>";
+            row.forEach(cell => {
+                html += "<td>" + cell + "</td>";
+            });
+            html += "</tr>";
+        });
+        html += "</table>";
+
+        document.getElementById('output').innerHTML = html;
+    };
+    reader.readAsArrayBuffer(file);
+}
+</script>
 
 <!-- ========================= CONCLUSION ========================= -->
 <section id="conclusion">
